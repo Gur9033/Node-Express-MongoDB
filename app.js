@@ -1,10 +1,19 @@
 const express = require("express");
+const dotenv = require("dotenv");
 const connectDB = require("./config/db");
+
 const Student = require("./schemas/studentSchema");
+const authRoutes = require("./routes/authRoutes");
+const userRoutes = require("./routes/userRoutes");
+
+dotenv.config();
 const app = express();
 
 connectDB();
 app.use(express.json());
+
+app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 //Read - read student
 app.get("/", (req, res) => {
@@ -100,6 +109,8 @@ app.delete("/students/:id", async (req, res) => {
     }
 });
 
-app.listen(3000, () => {
-    console.log("Server running at localhost://3000");
+// Start server after DB connection
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
 });
