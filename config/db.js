@@ -1,14 +1,16 @@
 const mongoose = require("mongoose");
 
-async function connectDB() {
-    try
+const connectDB = async () => {
+    try 
     {
-        await mongoose.connect("mongodb+srv://GURLEEN:unicon@cluster0.zksusf3.mongodb.net/GURLEEN");
-        console.log("Connected to MongoDB");
-    } catch (err) {
-        console.error("Error connecting to MongoDB" , err.message);
+        const connection = await mongoose.connect(process.env.MONGO_URI);
+        console.log(`MongoDB connected: ${connection.connection.host}`);
+    }
+    catch(error) 
+    {
+        console.error("MongoDB connection error:", error.message);
         process.exit(1);
     }
-}
+};
 
 module.exports = connectDB;

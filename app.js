@@ -2,25 +2,33 @@ const express = require("express");
 const dotenv = require("dotenv");
 const connectDB = require("./config/db");
 
-const Student = require("./schemas/studentSchema");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const studentRoutes = require("./routes/studentRoutes");
+const productRoutes = require("./routes/productRoutes");
 
 dotenv.config();
+
 const app = express();
 
 connectDB();
+
 app.use(express.json());
 
+//Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/students", studentRoutes);
+app.use("/api/products", productRoutes);
 
-//Read - read student
+//Home
 app.get("/", (req, res) => {
-    res.send("Server is running");
+    res.json({
+        message:"Node + Express + MongoDB API is running",
+    })
 });
 
-//POST - Create Student
+/*//POST - Create Student
 app.post("/students" , async (req, res) => {
     try
     {
@@ -109,8 +117,18 @@ app.delete("/students/:id", async (req, res) => {
     }
 });
 
-// Start server after DB connection
+*/
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        message: "Route not found",
+    });
+});
+
+module.exports = app;
+
+/*// Start server after DB connection
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
-});
+});*/

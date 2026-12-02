@@ -165,6 +165,7 @@ app.use((req, res) => {
     res.status(404).json({error:"Route not found"});
 });
 
-app.listen(3000, () => {
-    console.log("port running to localhost:3000");
+app.listen(3001, () => {
+    //console.log("port running to localhost:3001");
+    console.log("Practice CRUD server running at http://localhost:3001");
 });

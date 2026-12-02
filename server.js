@@ -1,4 +1,4 @@
-const express = require("express");
+/*const express = require("express");
 const connectDB = require("./config/db");
 const Product = require("./schemas/productSchema");
 const User = require("./schemas/userSchema");
@@ -122,7 +122,7 @@ server.post("/users" , async (req, res) => {
     }
 });
 
-/*//GET - user with product details
+//GET - user with product details
 server.get("/products/:id" , async (req, res) => {
     try
     {
@@ -136,8 +136,21 @@ server.get("/products/:id" , async (req, res) => {
     {
         res.status(500).json({message: err.message});
     }
-})*/
+})
 
 server.listen(3000 , () => {
     console.log("Server running at localhost://3000 post");
+});*/
+
+
+const dotenv = require("dotenv");
+
+dotenv.config();
+
+const app = require("./app");
+
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server running at http://localhost:${PORT}`);
 });
