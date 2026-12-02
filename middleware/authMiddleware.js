@@ -4,7 +4,7 @@ exports.protect = (req, res, next) => {
     try
     {
         const authHeader = req.headers.authorization;
-        if(!authHeader || !authHeader.startWith("Bearer"))
+        if(!authHeader || !authHeader.startsWith("Bearer"))
         {
             return res.status(401).json({
                 message:"No token Provided"
@@ -33,7 +33,7 @@ exports.authorize = (...roles) => {
     return (req, res, next) => {
         if(!req.user)
         {
-            return res.status(402).json({
+            return res.status(401).json({
                 message:"Authentication required"
             });
         }

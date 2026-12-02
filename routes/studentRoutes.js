@@ -2,7 +2,7 @@ const express = require("express");
 
 const router = express.Router();
 
-const {createStudent,getStudents,getStudentById,updateStudent,deleteStudent,} = require("../controllers/studentController");
+const {createStudent,getStudents,getStudentById,updateStudent,deleteStudent,} = require("../controllers/studentControllers");
 
 const {protect,authorize} = require("../middleware/authMiddleware");
 

@@ -9,25 +9,27 @@ const productSchema = new mongoose.Schema({
     price: {
         type: Number,
         required: true,
-        min: 0
+        min: 0,
     },
     description: {
         type: String,
-        required: true
+        required: true,
+        trim: true,
     },
     category: {
         type: String,
-        required: true
+        required: true,
+        trim: true,
     },
     stock: {
         type: Number,
         default: 0,
-        min:0
+        min:0,
     },
     user: {
         type:mongoose.Schema.Types.ObjectId,
         ref:"User",
-        required:true
+        required:true,
     }
 },{timestamps: true});
 

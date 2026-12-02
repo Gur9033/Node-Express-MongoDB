@@ -11,6 +11,7 @@ const studentSchema = new mongoose.Schema({
         required: true,
         unique: true,
         lowercase: true,
+        trim: true,
     },
     age: {
         type: Number,
